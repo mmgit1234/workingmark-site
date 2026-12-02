@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Working Mark helps established local service businesses remove website friction before it costs the next call.">
+  <meta name="description" content="Working Mark sets up a customer app with your name on it. Your customers get a photo of every visit and can add extra services with one tap. For local service businesses in DFW.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://workingmark.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://workingmark.com/">
-  <meta property="og:title" content="Working Mark — Clearer websites. Easier next steps.">
-  <meta property="og:description" content="Working Mark helps established local service businesses remove website friction before it costs the next call.">
+  <meta property="og:title" content="Working Mark — A customer app with your name on it">
+  <meta property="og:description" content="Your customers get a photo of every visit in an app with your name on it, and it books extra services for you. We set it all up.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='32'%20fill='%2311202a'/%3E%3Ctext%20x='32'%20y='44'%20text-anchor='middle'%20font-family='Georgia,serif'%20font-size='40'%20fill='%23c8ef87'%3EM%3C/text%3E%3C/svg%3E">
-  <title>Working Mark — Clearer websites. Easier next steps.</title>
+  <title>Working Mark — A customer app with your name on it</title>
   <style>
     :root {
       --ink: #11202a;
@@ -19,370 +19,139 @@
       --paper: #f4f0e8;
       --paper-bright: #fbfaf7;
       --line: rgba(17, 32, 42, .15);
-      --line-strong: rgba(17, 32, 42, .28);
       --acid: #c8ef87;
       --acid-deep: #81b74a;
       --coral: #ff8369;
       --coral-ink: #b8412a;
-      --gold: #efbb57;
       --white: #fffdf8;
       --shadow: 0 24px 70px rgba(17, 32, 42, .14);
       --radius-lg: 30px;
       --radius-md: 18px;
-      --radius-sm: 10px;
       --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     }
-
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    :focus-visible {
-      outline: 3px solid var(--coral);
-      outline-offset: 4px;
-      border-radius: 5px;
-    }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; border-radius: 5px; }
     .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--ink-soft);
-      font-size: .7rem;
-      font-weight: 800;
-      letter-spacing: .16em;
-      line-height: 1.2;
-      text-transform: uppercase;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 24px;
-      height: 3px;
-      border-radius: 99px;
-      background: var(--coral);
-    }
-    .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--ink-soft); font-size: .7rem; font-weight: 800; letter-spacing: .16em; line-height: 1.2; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 24px; height: 3px; border-radius: 99px; background: var(--coral); }
+    .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -.04em; }
     .muted { color: var(--ink-soft); }
 
-    .site-header {
-      position: relative;
-      z-index: 10;
-      padding: 22px 0;
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand {
-      display: inline-flex;
-      min-height: 44px;
-      align-items: center;
-      gap: 11px;
-      color: var(--ink);
-      font-size: .95rem;
-      font-weight: 850;
-      letter-spacing: -.035em;
-      text-decoration: none;
-    }
-    .brand-mark {
-      position: relative;
-      display: grid;
-      width: 31px;
-      height: 31px;
-      place-items: center;
-      overflow: hidden;
-      border-radius: 50%;
-      background: var(--ink);
-      color: var(--acid);
-      font-family: var(--serif);
-      font-size: 1.2rem;
-      line-height: 1;
-    }
-    .brand-mark::after {
-      position: absolute;
-      right: -4px;
-      bottom: -5px;
-      width: 16px;
-      height: 16px;
-      border: 3px solid var(--coral);
-      border-radius: 50%;
-      content: "";
-    }
-    .nav-links { display: flex; align-items: center; gap: 28px; }
-    .nav-links a {
-      display: inline-flex;
-      min-width: 44px;
-      min-height: 44px;
-      align-items: center;
-      color: var(--ink-soft);
-      font-size: .82rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
+    .site-header { padding: 22px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; min-height: 44px; align-items: center; gap: 11px; font-size: .95rem; font-weight: 850; letter-spacing: -.035em; text-decoration: none; }
+    .brand-mark { position: relative; display: grid; width: 31px; height: 31px; place-items: center; overflow: hidden; border-radius: 50%; background: var(--ink); color: var(--acid); font-family: var(--serif); font-size: 1.2rem; line-height: 1; }
+    .brand-mark::after { position: absolute; right: -4px; bottom: -5px; width: 16px; height: 16px; border: 3px solid var(--coral); border-radius: 50%; content: ""; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink-soft); font-size: .82rem; font-weight: 700; text-decoration: none; }
     .nav-links a:hover { color: var(--ink); }
-    .nav-cta {
-      display: inline-flex;
-      min-height: 44px;
-      align-items: center;
-      justify-content: center;
-      padding: 0 17px;
-      border-radius: 99px;
-      background: var(--ink);
-      color: var(--white) !important;
-      font-size: .78rem !important;
-      transition: transform .2s ease, background .2s ease;
-    }
-    .nav-cta:hover { background: #263945; transform: translateY(-2px); }
+    .nav-links a.nav-cta { padding: 0 18px; border-radius: 99px; background: var(--ink); color: var(--white); }
 
-    .hero { padding: 68px 0 92px; }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr);
-      align-items: center;
-      gap: clamp(44px, 7vw, 100px);
-    }
-    h1 {
-      max-width: 720px;
-      margin: 22px 0 26px;
-      font-size: clamp(3.6rem, 7.8vw, 7.35rem);
-      line-height: .9;
-      text-wrap: balance;
-    }
-    .hero-copy {
-      max-width: 560px;
-      margin: 0 0 33px;
-      color: var(--ink-soft);
-      font-size: clamp(1.05rem, 1.6vw, 1.23rem);
-      line-height: 1.55;
-    }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-    .button {
-      display: inline-flex;
-      min-height: 52px;
-      align-items: center;
-      justify-content: center;
-      gap: 11px;
-      padding: 0 21px;
-      border: 1px solid transparent;
-      border-radius: 99px;
-      font-size: .84rem;
-      font-weight: 850;
-      letter-spacing: -.015em;
-      text-decoration: none;
-      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
-    }
-    .button-primary { background: var(--coral); color: var(--ink); box-shadow: 0 9px 0 rgba(17, 32, 42, .1); }
-    .button-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 0 rgba(17, 32, 42, .1); }
-    .button-quiet { border-color: var(--line-strong); background: transparent; color: var(--ink); }
-    .button-quiet:hover { background: var(--white); transform: translateY(-2px); }
-    .arrow { font-size: 1.1rem; line-height: 0; }
-    .micro-note { margin: 17px 0 0; color: var(--ink-soft); font-size: .76rem; }
+    .button { display: inline-flex; min-height: 52px; align-items: center; gap: 10px; padding: 0 24px; border-radius: 99px; font-weight: 800; text-decoration: none; }
+    .button-primary { background: var(--ink); color: var(--white); }
+    .button-primary:hover { background: #1d3442; }
+    .button-light { background: var(--acid); color: var(--ink); }
+    .button-ghost { border: 1px solid var(--line); background: transparent; color: var(--ink); }
 
-    .cleanup-example {
-      position: relative;
-      margin: 0;
-      padding: 18px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, .2);
-      border-radius: var(--radius-lg);
-      background: var(--ink);
-      box-shadow: var(--shadow);
-    }
-    .cleanup-example::before {
-      position: absolute;
-      top: -21px;
-      right: 31px;
-      width: 86px;
-      height: 43px;
-      border-top: 2px solid var(--coral);
-      border-right: 2px solid var(--coral);
-      border-radius: 0 26px 0 0;
-      content: "";
-    }
-    .example-topline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 7px 8px 11px;
-      color: rgba(255, 253, 248, .66);
-      font-size: .67rem;
-      font-weight: 800;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-    .example-topline span:last-child { color: var(--acid); }
-    .example-caption { padding: 13px 8px 21px; }
-    .example-caption .eyebrow { color: rgba(255, 253, 248, .68); }
-    .example-title { margin: 12px 0 8px; color: var(--white); font-size: clamp(1.7rem, 3.3vw, 2.45rem); line-height: .98; }
-    .example-note { max-width: 355px; margin: 0; color: rgba(255, 253, 248, .72); font-size: .78rem; }
-    .example-states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .example-state { min-width: 0; padding: 19px; border-radius: 18px; background: var(--paper-bright); color: var(--ink); }
-    .example-state.after { background: var(--acid); }
-    .state-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .state-heading h3 { margin: 0; font-size: 1.08rem; letter-spacing: -.04em; }
-    .state-status { padding: 4px 8px; border-radius: 99px; background: #ffc1b1; color: var(--coral-ink); font-size: .62rem; font-weight: 850; white-space: nowrap; }
-    .example-state.after .state-status { background: var(--white); color: var(--ink); }
-    .example-list { display: grid; gap: 0; margin: 17px 0 0; padding: 0; list-style: none; }
-    .example-list li { display: grid; grid-template-columns: 27px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 52px; padding: 9px 0; border-top: 1px solid var(--line); font-size: .77rem; font-weight: 750; line-height: 1.35; }
-    .example-list li:first-child { border-top: 0; }
-    .state-icon { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 8px; background: #ffc1b1; color: var(--coral-ink); font-size: .8rem; font-weight: 900; }
-    .example-state.after .state-icon { background: var(--white); color: var(--ink); }
-    .example-footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 17px 8px 3px; color: rgba(255, 253, 248, .72); font-size: .7rem; }
-    .example-footer strong { color: var(--acid); font-size: .78rem; }
+    .hero { padding: 40px 0 80px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+    h1 { margin: 18px 0 22px; font-size: clamp(2.6rem, 6vw, 4.9rem); line-height: .98; }
+    h1 em { color: var(--coral-ink); font-style: italic; }
+    .lede { max-width: 590px; margin: 0 0 30px; font-size: 1.18rem; color: var(--ink-soft); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { margin-top: 18px; font-size: .85rem; color: var(--ink-soft); }
 
-    .clarity-strip {
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: rgba(255, 253, 248, .42);
-    }
-    .clarity-strip-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-    .clarity-item { min-height: 118px; padding: 24px 28px 24px 0; border-right: 1px solid var(--line); }
-    .clarity-item + .clarity-item { padding-left: 28px; }
-    .clarity-item:last-child { border-right: 0; }
-    .clarity-label { display: block; margin-bottom: 7px; color: var(--coral-ink); font-family: var(--serif); font-size: 1.38rem; line-height: 1; }
-    .clarity-item p { max-width: 280px; margin: 0; color: var(--ink-soft); font-size: .76rem; font-weight: 750; line-height: 1.45; }
+    .phone { width: min(330px, 100%); margin: 0 auto; padding: 14px; border-radius: 42px; background: var(--ink); box-shadow: var(--shadow); }
+    .screen { overflow: hidden; border-radius: 30px; background: var(--paper-bright); }
+    .app-bar { display: flex; align-items: center; gap: 10px; padding: 18px 18px 14px; background: #1f5f4a; color: var(--white); }
+    .app-logo { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: var(--acid); color: #1f5f4a; font-weight: 900; }
+    .app-bar strong { display: block; font-size: .92rem; line-height: 1.2; }
+    .app-bar span { font-size: .7rem; opacity: .8; }
+    .visit { padding: 16px; }
+    .visit-photo { position: relative; height: 150px; border-radius: 16px; background: linear-gradient(160deg, #9fd07a 0%, #6aa557 55%, #4b7f3f 100%); }
+    .visit-photo::before { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; border-radius: 0 0 16px 16px; background: repeating-linear-gradient(90deg, #8a6b4a 0 6px, #7a5d3f 6px 9px); content: ""; opacity: .85; }
+    .visit-photo span { position: absolute; top: 10px; left: 10px; padding: 4px 9px; border-radius: 99px; background: rgba(17,32,42,.75); color: var(--white); font-size: .66rem; font-weight: 700; }
+    .visit-done { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 4px; font-weight: 800; font-size: .95rem; }
+    .visit-done b { color: #2f7d4f; }
+    .visit-meta { margin: 0 0 12px; color: var(--ink-soft); font-size: .76rem; }
+    .check-list { margin: 0 0 14px; padding: 0; list-style: none; font-size: .78rem; }
+    .check-list li { padding: 3px 0; }
+    .check-list li::before { content: "✓ "; color: #2f7d4f; font-weight: 900; }
+    .addon-btn { display: block; width: 100%; padding: 12px; border-radius: 12px; background: var(--coral); color: var(--ink); font-size: .85rem; font-weight: 850; text-align: center; }
+    .addon-row { display: flex; gap: 8px; margin-top: 8px; }
+    .addon-row span { flex: 1; padding: 9px 6px; border: 1px solid var(--line); border-radius: 12px; font-size: .7rem; font-weight: 700; text-align: center; }
+    .phone-caption { margin-top: 14px; text-align: center; font-size: .78rem; color: var(--ink-soft); }
 
-    section { padding: 116px 0; }
-    .section-intro { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: 54px; }
-    h2 { max-width: 500px; margin: 17px 0 0; font-size: clamp(2.65rem, 5vw, 5.35rem); line-height: .92; }
-    .section-intro > p { max-width: 500px; margin: 0 0 3px; color: var(--ink-soft); font-size: 1.03rem; }
+    section { padding: 80px 0; }
+    .section-head { max-width: 720px; margin-bottom: 40px; }
+    h2 { margin: 14px 0 14px; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.04; }
+    .section-head p { margin: 0; font-size: 1.08rem; color: var(--ink-soft); }
 
-    .leak-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .leak-card { min-height: 280px; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-bright); }
-    .leak-card:nth-child(2) { transform: translateY(22px); background: var(--ink); color: var(--white); }
-    .leak-card:nth-child(3) { background: var(--acid); }
-    .card-index { display: flex; align-items: center; justify-content: space-between; color: var(--ink-soft); font-size: .68rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
-    .leak-card:nth-child(2) .card-index { color: rgba(255, 253, 248, .62); }
-    .card-symbol { display: grid; width: 40px; height: 40px; margin: 46px 0 19px; place-items: center; border: 1px solid currentColor; border-radius: 12px; font-family: var(--serif); font-size: 1.4rem; }
-    .leak-card h3 { margin: 0 0 10px; font-size: 1.27rem; letter-spacing: -.04em; }
-    .leak-card p { margin: 0; color: var(--ink-soft); font-size: .84rem; }
-    .leak-card:nth-child(2) p { color: rgba(255, 253, 248, .7); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-bright); }
+    .step-num { display: grid; width: 38px; height: 38px; place-items: center; margin-bottom: 18px; border-radius: 50%; background: var(--acid); font-weight: 900; }
+    .step h3, .card h3 { margin: 0 0 8px; font-size: 1.15rem; letter-spacing: -.02em; }
+    .step p, .card p { margin: 0; color: var(--ink-soft); }
 
-    .offer-section { background: var(--ink); color: var(--white); }
-    .offer-section .eyebrow { color: rgba(255, 253, 248, .67); }
-    .offer-main .eyebrow,
-    .side-card.acid .eyebrow { color: var(--ink-soft); }
-    .offer-section h2 { color: var(--white); }
-    .offer-section .section-intro > p { color: rgba(255, 253, 248, .67); }
-    .offer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, .62fr); gap: 18px; align-items: stretch; }
-    .offer-main { padding: clamp(28px, 5vw, 55px); border-radius: var(--radius-lg); background: var(--paper-bright); color: var(--ink); }
-    .price-line { display: flex; align-items: baseline; gap: 12px; margin: 12px 0 7px; }
-    .price { font-size: clamp(3.2rem, 6vw, 5.5rem); font-weight: 850; letter-spacing: -.09em; line-height: .9; }
-    .price-label { color: var(--ink-soft); font-size: .75rem; font-weight: 800; }
-    .offer-main > p { max-width: 510px; margin: 0 0 31px; color: var(--ink-soft); }
-    .included-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px 18px; margin: 0; padding: 0; list-style: none; }
-    .included-list li { display: flex; gap: 9px; align-items: flex-start; font-size: .83rem; font-weight: 750; }
-    .check { display: inline-grid; flex: 0 0 auto; width: 19px; height: 19px; margin-top: 2px; place-items: center; border-radius: 50%; background: var(--acid); font-size: .72rem; }
-    .offer-side { display: flex; flex-direction: column; gap: 16px; }
-    .side-card { flex: 1; padding: 30px; border: 1px solid rgba(255, 253, 248, .18); border-radius: var(--radius-md); background: rgba(255, 253, 248, .07); }
-    .side-card.acid { background: var(--acid); color: var(--ink); }
-    .side-card h3 { margin: 0 0 11px; font-size: 1.26rem; letter-spacing: -.04em; }
-    .side-card p { margin: 0; color: rgba(255, 253, 248, .68); font-size: .84rem; }
-    .side-card.acid p { color: var(--ink-soft); }
-    .side-price { display: block; margin: 9px 0 13px; font-family: var(--serif); font-size: 2.8rem; letter-spacing: -.07em; line-height: 1; }
-    .offer-main > p.fine-print { margin: 18px 0 0; color: var(--ink-soft); font-size: .72rem; }
+    .dark { background: var(--ink); color: var(--white); }
+    .dark .eyebrow, .dark .section-head p { color: rgba(255,253,248,.72); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { padding: 28px; border-radius: var(--radius-md); background: rgba(255,253,248,.06); border: 1px solid rgba(255,253,248,.14); }
+    .dark .card p { color: rgba(255,253,248,.74); }
+    .card-symbol { margin-bottom: 14px; color: var(--acid); font-size: 1.4rem; font-weight: 900; }
+    .not-list { margin: 26px 0 0; padding: 18px 22px; border-radius: var(--radius-md); background: rgba(255,131,105,.14); color: rgba(255,253,248,.88); font-size: .95rem; }
 
-    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .process { min-height: 260px; padding: 30px 28px 30px 0; border-right: 1px solid var(--line); }
-    .process + .process { padding-left: 28px; }
-    .process:last-child { border-right: 0; }
-    .process-label { display: block; margin-bottom: 52px; color: var(--coral-ink); font-size: .72rem; font-weight: 850; letter-spacing: .13em; line-height: 1.2; text-transform: uppercase; }
-    .process h3 { margin: 0 0 10px; font-size: 1.25rem; letter-spacing: -.04em; }
-    .process p { max-width: 270px; margin: 0; color: var(--ink-soft); font-size: .85rem; }
+    .niche-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .niche { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-bright); }
+    .niche strong { display: block; margin-bottom: 8px; }
+    .niche span { display: inline-block; padding: 4px 10px; border-radius: 99px; background: rgba(255,131,105,.18); color: var(--coral-ink); font-size: .78rem; font-weight: 800; }
 
-    .getting-started-card { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1fr); gap: 42px; padding: clamp(28px, 5vw, 50px); border-radius: var(--radius-md); background: var(--acid); }
-    .getting-started-card .eyebrow { color: var(--ink-soft); }
-    .getting-started-card h3 { max-width: 350px; margin: 14px 0 12px; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: .98; letter-spacing: -.055em; }
-    .getting-started-card > div > p { max-width: 360px; margin: 0; color: var(--ink-soft); font-size: .88rem; }
-    .getting-started-list { display: grid; gap: 12px; align-content: start; margin: 0; padding: 0; list-style: none; }
-    .getting-started-list li { display: flex; gap: 11px; align-items: flex-start; color: var(--ink-soft); font-size: .86rem; font-weight: 750; }
-    .getting-started-list li::before { display: inline-grid; flex: 0 0 auto; width: 21px; height: 21px; margin-top: 1px; place-items: center; border-radius: 50%; background: var(--white); color: var(--ink); content: "✓"; font-size: .72rem; font-weight: 900; }
-    .getting-started-note { margin: 21px 0 0 !important; color: var(--ink) !important; font-size: .75rem !important; font-weight: 750; }
+    .price-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+    .price-card { padding: 34px; border-radius: var(--radius-lg); background: var(--paper-bright); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .price { margin: 10px 0 4px; font-family: var(--serif); font-size: 3.4rem; line-height: 1; letter-spacing: -.04em; }
+    .price small { font-family: var(--sans); font-size: 1rem; color: var(--ink-soft); letter-spacing: 0; }
+    .price-list { margin: 20px 0 0; padding: 0; list-style: none; }
+    .price-list li { padding: 10px 0; border-top: 1px solid var(--line); }
+    .price-list li::before { content: "✓ "; color: var(--acid-deep); font-weight: 900; }
+    .setup-box { margin: 16px 0 0; padding: 16px 18px; border-radius: 14px; background: rgba(200,239,135,.35); border: 1px solid rgba(129,183,74,.45); }
+    .setup-price { margin: 0 0 4px; font-size: 1.1rem; }
+    .setup-note { margin: 0; color: var(--ink-soft); font-size: .9rem; }
+    .math { padding: 34px; border-radius: var(--radius-lg); background: var(--acid); }
+    .math h3 { margin: 10px 0 12px; font-family: var(--serif); font-weight: 400; font-size: 1.9rem; line-height: 1.1; letter-spacing: -.03em; }
+    .math p { margin: 0 0 12px; }
 
-    .cta-panel { position: relative; overflow: hidden; padding: clamp(34px, 7vw, 78px); border-radius: var(--radius-lg); background: var(--coral); }
-    .cta-panel::after { position: absolute; right: -50px; bottom: -100px; width: 280px; height: 280px; border: 2px solid rgba(17, 32, 42, .22); border-radius: 50%; box-shadow: 0 0 0 22px rgba(17, 32, 42, .06), 0 0 0 44px rgba(17, 32, 42, .04); content: ""; }
-    .cta-panel > * { position: relative; z-index: 1; }
-    .cta-panel h2 { max-width: 650px; margin-bottom: 22px; }
-    .cta-panel p { max-width: 535px; margin: 0 0 28px; color: rgba(17, 32, 42, .85); }
-    .cta-panel .eyebrow { color: var(--ink); }
-    .cta-panel :focus-visible { outline-color: var(--ink); }
-    .cta-panel .button-primary { background: var(--ink); color: var(--white); box-shadow: 0 9px 0 rgba(17, 32, 42, .15); }
-    .cta-panel .button-primary:hover { background: #263945; }
+    .cta-panel { padding: 56px; border-radius: var(--radius-lg); background: var(--ink); color: var(--white); text-align: center; }
+    .cta-panel .eyebrow { color: rgba(255,253,248,.72); }
+    .cta-panel p { max-width: 600px; margin: 0 auto 28px; color: rgba(255,253,248,.78); font-size: 1.05rem; }
 
     footer { padding: 31px 0 43px; border-top: 1px solid var(--line); }
     .footer-grid { display: flex; justify-content: space-between; align-items: start; gap: 24px; }
-    .footer-grid p { margin: 0; color: var(--ink-soft); font-size: .74rem; }
-    .footer-meta { display: flex; gap: 20px; color: var(--ink-soft); font-size: .74rem; }
+    .footer-grid p { margin: 0; color: var(--ink-soft); font-size: .78rem; }
+    .footer-meta { display: flex; gap: 20px; color: var(--ink-soft); font-size: .78rem; }
 
     @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 62px; }
-      .cleanup-example { max-width: 620px; margin: 0 auto; }
-      .section-intro { grid-template-columns: 1fr; gap: 20px; }
-      .offer-grid { grid-template-columns: 1fr; }
-      .offer-side { display: grid; grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 680px) {
-      .shell { width: min(100% - 28px, 560px); }
-      .site-header { padding: 16px 0; }
+      .hero-grid, .price-wrap { grid-template-columns: 1fr; }
+      .steps, .cards, .niche-grid { grid-template-columns: 1fr; }
       .nav-links a:not(.nav-cta) { display: none; }
-      .nav-cta { padding: 0 13px; }
-      .hero { padding: 53px 0 65px; }
-      h1 { font-size: clamp(3.45rem, 17vw, 5.5rem); }
-      .hero-copy { font-size: 1rem; }
-      .actions { align-items: stretch; flex-direction: column; }
-      .button { width: 100%; }
-      .example-footer { align-items: flex-start; flex-direction: column; gap: 5px; }
-      .clarity-strip-grid { grid-template-columns: 1fr; }
-      .clarity-item, .clarity-item + .clarity-item { min-height: auto; padding: 18px 0; border-right: 0; border-bottom: 1px solid var(--line); }
-      .clarity-item:last-child { border-bottom: 0; }
-      section { padding: 78px 0; }
-      h2 { font-size: clamp(2.7rem, 14vw, 4rem); }
-      .leak-grid { grid-template-columns: 1fr; gap: 12px; }
-      .leak-card:nth-child(2) { transform: none; }
-      .leak-card { min-height: auto; padding: 25px; }
-      .card-symbol { margin-top: 32px; }
-      .offer-main { padding: 28px 22px; }
-      .included-list { grid-template-columns: 1fr; }
-      .offer-side { display: flex; }
-      .process-grid { grid-template-columns: 1fr; }
-      .process, .process + .process { min-height: auto; padding: 25px 0; border-right: 0; border-bottom: 1px solid var(--line); }
-      .process:last-child { border-bottom: 0; }
-      .process-label { margin-bottom: 26px; }
-      .example-states { grid-template-columns: 1fr; }
-      .getting-started-card { grid-template-columns: 1fr; gap: 25px; padding: 27px; }
+      section { padding: 60px 0; }
+      .cta-panel { padding: 38px 24px; }
       .footer-grid { flex-direction: column; }
-      .footer-meta { flex-wrap: wrap; gap: 11px 17px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="shell nav">
-      <a class="brand" href="#top" aria-label="Working Mark home">
-        <span class="brand-mark" aria-hidden="true">W</span>
-        <span>Working Mark</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#method">Method</a>
-        <a href="#offer">Offer</a>
-        <a class="nav-cta" href="mailto:hello@workingmark.com?subject=Working%20Mark%20diagnosis">Start a conversation <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="brand" href="#top" aria-label="Working Mark home"><span class="brand-mark" aria-hidden="true">M</span>Working Mark</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#why">Why us</a>
+        <a href="#pricing">Pricing</a>
+        <a class="nav-cta" href="mailto:hello@workingmark.com?subject=Customer%20app%20demo">See a demo</a>
       </nav>
     </div>
   </header>
@@ -391,165 +160,128 @@
     <section class="hero">
       <div class="shell hero-grid">
         <div>
-          <span class="eyebrow">Local service business / website cleanup</span>
-          <h1 class="serif">Your next customer shouldn’t have to <em>work so hard</em> to choose you.</h1>
-          <p class="hero-copy">Working Mark finds and fixes the small website problems that make a good service business harder to contact or understand.</p>
-          <div class="actions">
-            <a class="button button-primary" href="#offer">See the $699 scope <span class="arrow" aria-hidden="true">↘</span></a>
-            <a class="button button-quiet" href="#method">How it works</a>
+          <span class="eyebrow">For local service businesses in DFW</span>
+          <h1 class="serif">A customer app with <em>your name</em> on it.</h1>
+          <p class="lede">Your customers get a photo of every visit in an app with your name on it, and it books extra services for you. We set it all up.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="mailto:hello@workingmark.com?subject=Customer%20app%20demo">See a demo with your logo <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="#how">How it works</a>
           </div>
-          <p class="micro-note">A fixed-scope cleanup for established local service businesses. No rankings promises. No mystery retainers.</p>
+          <p class="hero-note">$79 a month plus a one-time $199 setup. First month free.</p>
         </div>
-
-        <figure class="cleanup-example" aria-labelledby="cleanup-example-title" aria-describedby="cleanup-example-note">
-          <div class="example-topline"><span>Illustrative website example</span><span>Before → after</span></div>
-          <figcaption class="example-caption">
-            <span class="eyebrow">A simple website cleanup</span>
-            <h2 id="cleanup-example-title" class="example-title serif">Example website cleanup</h2>
-            <p id="cleanup-example-note" class="example-note">Illustrative example — not a client case study.</p>
-          </figcaption>
-          <div class="example-states">
-            <section class="example-state before" aria-labelledby="before-title">
-              <div class="state-heading"><h3 id="before-title">Before</h3><span class="state-status">Needs fixing</span></div>
-              <ul class="example-list">
-                <li><span class="state-icon" aria-hidden="true">!</span><span>Call button does not work</span></li>
-                <li><span class="state-icon" aria-hidden="true">!</span><span>Phone number differs across pages</span></li>
-                <li><span class="state-icon" aria-hidden="true">!</span><span>Service area is hard to find</span></li>
-              </ul>
-            </section>
-            <section class="example-state after" aria-labelledby="after-title">
-              <div class="state-heading"><h3 id="after-title">After</h3><span class="state-status">Fixed</span></div>
-              <ul class="example-list">
-                <li><span class="state-icon" aria-hidden="true">✓</span><span>Call action works</span></li>
-                <li><span class="state-icon" aria-hidden="true">✓</span><span>Contact details match</span></li>
-                <li><span class="state-icon" aria-hidden="true">✓</span><span>Services and service area are clear</span></li>
-              </ul>
-            </section>
+        <figure style="margin:0;">
+          <div class="phone" role="img" aria-label="Example customer app showing a finished visit with a photo, a checklist, and a button to add an extra service">
+            <div class="screen">
+              <div class="app-bar"><span class="app-logo" aria-hidden="true">G</span><div><strong>Green Yard Pet Waste</strong><span>Your visits</span></div></div>
+              <div class="visit">
+                <div class="visit-photo"><span>Photo · 9:42 AM</span></div>
+                <div class="visit-done">Tuesday visit <b>✓ Done</b></div>
+                <p class="visit-meta">Backyard cleaned · gate latched</p>
+                <ul class="check-list"><li>Whole yard checked</li><li>Waste removed</li><li>Gate closed</li></ul>
+                <div class="addon-btn">Add deodorizer +$10</div>
+                <div class="addon-row"><span>Leave a review</span><span>Refer a neighbor</span></div>
+              </div>
+            </div>
           </div>
-          <div class="example-footer"><span>Three common clarity checks</span></div>
+          <figcaption class="phone-caption">Made-up example business. Your demo uses your name, logo, and services.</figcaption>
         </figure>
       </div>
     </section>
 
-    <div class="clarity-strip">
-      <div class="shell clarity-strip-grid">
-        <div class="clarity-item"><span class="clarity-label">We diagnose</span><p>We find what's broken or unclear on your site.</p></div>
-        <div class="clarity-item"><span class="clarity-label">Up to 5 fixes</span><p>We agree on a short repair list before work starts.</p></div>
-        <div class="clarity-item"><span class="clarity-label">10 business days</span><p>Typical target after payment, access, facts, and scope are ready.</p></div>
-      </div>
-    </div>
-
-    <section id="method">
+    <section id="how" style="padding-top: 20px;">
       <div class="shell">
-        <div class="section-intro">
-          <div><span class="eyebrow">The useful kind of cleanup</span><h2 class="serif">Fix the problems that make customers hesitate.</h2></div>
-          <p>Homeowners often decide quickly whether to call. If the phone link is broken, the number changes from page to page, or the service information is vague, they may leave instead.</p>
+        <div class="section-head">
+          <span class="eyebrow">How it works</span>
+          <h2 class="serif">Your crew snaps a photo. Your customer sees it.</h2>
+          <p>Nothing changes about how you run the day. The app just shows your customers the work you already do.</p>
         </div>
-        <div class="leak-grid">
-          <article class="leak-card">
-            <div class="card-index"><span>Contact</span><span>→</span></div>
-            <div class="card-symbol" aria-hidden="true">☎</div>
-            <h3>Make contact effortless.</h3>
-            <p>Call buttons, forms, confirmations, and the next step should all work together.</p>
-          </article>
-          <article class="leak-card">
-            <div class="card-index"><span>Consistency</span><span>→</span></div>
-            <div class="card-symbol" aria-hidden="true">✳</div>
-            <h3>Make your business easy to recognize.</h3>
-            <p>Your service area, hours, contact details, and proof should be consistent on every page.</p>
-          </article>
-          <article class="leak-card">
-            <div class="card-index"><span>Checks</span><span>→</span></div>
-            <div class="card-symbol" aria-hidden="true">✓</div>
-            <h3>Check every change before handoff.</h3>
-            <p>We test the repaired path on desktop and mobile so call buttons, forms, and key pages work as intended.</p>
-          </article>
+        <div class="steps">
+          <article class="step"><div class="step-num">1</div><h3>We set it up for you.</h3><p>We add your logo, your colors, your customers, and your visit checklist, then show your crew how to use it.</p></article>
+          <article class="step"><div class="step-num">2</div><h3>Your crew taps “done.”</h3><p>At the end of each visit, they snap a photo and tap done. Your customer sees the photo and checklist right away.</p></article>
+          <article class="step"><div class="step-num">3</div><h3>Customers add more.</h3><p>Under each visit, your customers can add an extra service with one tap, leave you a review, or refer a neighbor.</p></article>
         </div>
       </div>
     </section>
 
-    <section id="offer" class="offer-section">
+    <section id="why" class="dark">
       <div class="shell">
-        <div class="section-intro">
-          <div><span class="eyebrow">One clear engagement</span><h2 class="serif">Start with a focused website cleanup.</h2></div>
-          <p>For $699, we agree on a short repair list for your existing site, fix it, and show you exactly what changed. An optional $79/month care plan remains available separately after completion if you want ongoing checks and small edits.</p>
+        <div class="section-head">
+          <span class="eyebrow">Why Working Mark</span>
+          <h2 class="serif">Your own setup. Same app underneath.</h2>
+          <p>Big software makes you change how you work. We fit the app around your business instead.</p>
         </div>
-        <div class="offer-grid">
-          <article class="offer-main">
-            <span class="eyebrow">Website Leak-Fix</span>
-            <div class="price-line"><span class="price">$699</span><span class="price-label">one-time setup</span></div>
-            <p>For an established local service business with a reachable decision-maker, an editable website, and a small set of clear website problems.</p>
-            <ul class="included-list">
-              <li><span class="check" aria-hidden="true">✓</span><span>Baseline audit with examples</span></li>
-              <li><span class="check" aria-hidden="true">✓</span><span>Agreed repair list</span></li>
-              <li><span class="check" aria-hidden="true">✓</span><span>Up to five agreed repairs</span></li>
-              <li><span class="check" aria-hidden="true">✓</span><span>Desktop and mobile checks</span></li>
-              <li><span class="check" aria-hidden="true">✓</span><span>Plain-language summary + limitations</span></li>
-              <li><span class="check" aria-hidden="true">✓</span><span>10-business-day target</span></li>
+        <div class="cards">
+          <article class="card"><div class="card-symbol" aria-hidden="true">✓</div><h3>We do the setup.</h3><p>Customers, logo, checklist, and crew training. You don’t build or configure anything.</p></article>
+          <article class="card"><div class="card-symbol" aria-hidden="true">✓</div><h3>No switching.</h3><p>Keep your texts, spreadsheets, QuickBooks, or Jobber. The crew snaps a photo and taps “done.”</p></article>
+          <article class="card"><div class="card-symbol" aria-hidden="true">✓</div><h3>Made for your business.</h3><p>Want something changed? Text Mark. Most changes are done that week.</p></article>
+          <article class="card"><div class="card-symbol" aria-hidden="true">$</div><h3>It brings in more money.</h3><p>One-tap extra services, review requests, and “refer a neighbor.” One extra service or referral a month can cover the fee.</p></article>
+          <article class="card"><div class="card-symbol" aria-hidden="true">☎</div><h3>A local person.</h3><p>Mark is here in North DFW. No ticket line and no call center.</p></article>
+          <article class="card"><div class="card-symbol" aria-hidden="true">★</div><h3>Customers see the work.</h3><p>A photo after every visit answers “did you come today?” before they have to ask.</p></article>
+        </div>
+        <p class="not-list"><strong>What it doesn’t do:</strong> routing, payroll, or scheduling. Keep using what you already use for those. This app is just for your customers.</p>
+      </div>
+    </section>
+
+    <section id="who">
+      <div class="shell">
+        <div class="section-head">
+          <span class="eyebrow">Who it’s for</span>
+          <h2 class="serif">Businesses that visit the same customers again and again.</h2>
+          <p>It works best when you do the job while the customer isn’t there to see it.</p>
+        </div>
+        <div class="niche-grid">
+          <div class="niche"><strong>Pet waste removal</strong><span>Add deodorizer</span></div>
+          <div class="niche"><strong>Dog walking</strong><span>Add a second walk</span></div>
+          <div class="niche"><strong>House cleaning</strong><span>Add inside fridge or oven</span></div>
+          <div class="niche"><strong>Office cleaning</strong><span>Add carpet spot clean</span></div>
+          <div class="niche"><strong>Fleet washing</strong><span>Add trailer wash</span></div>
+          <div class="niche"><strong>Pest control</strong><span>Add mosquito treatment</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" style="padding-top: 0;">
+      <div class="shell">
+        <div class="section-head">
+          <span class="eyebrow">Pricing</span>
+          <h2 class="serif">A monthly price, plus a one-time setup.</h2>
+          <p>Your customers pay you directly through your own Stripe account. We never hold your money.</p>
+        </div>
+        <div class="price-wrap">
+          <div class="price-card">
+            <span class="eyebrow">Customer app</span>
+            <p class="price">$79<small> / month</small></p>
+            <div class="setup-box">
+              <p class="setup-price"><strong>+ $199 one-time setup</strong></p>
+              <p class="setup-note">Paid once at the start, never again. It covers adding your logo, colors, customers, and visit checklist, and showing your crew how to use it.</p>
+            </div>
+            <p class="muted" style="margin:14px 0 0;">First month of the $79 is free.</p>
+            <ul class="price-list">
+              <li>App with your name, logo, and colors</li>
+              <li>Visit photos and checklists for every customer</li>
+              <li>One-tap extra services you choose</li>
+              <li>Setup and crew training done for you</li>
+              <li>Changes by text, usually done that week</li>
             </ul>
-            <p class="fine-print">The target begins after payment, secure access, approved facts, and scope are ready. Client or vendor delays move the target date. No ad spend, hosting, photography, premium software, or third-party fees are included. Applicable tax is additional.</p>
-          </article>
-          <div class="offer-side">
-            <article class="side-card acid">
-              <span class="eyebrow">Optional / separate</span>
-              <span class="side-price">$79<span style="font-family: var(--sans); font-size: .85rem; letter-spacing: 0;"> / mo</span></span>
-              <h3>Keep the website cared for.</h3>
-              <p>Monthly availability and contact checks, one small edit up to 30 minutes, and a concise status note. Never bundled with the $699 setup: it starts only if you accept it separately in writing, with the first billing date stated. Unused time does not roll over.</p>
-            </article>
-            <article class="side-card">
-              <span class="eyebrow">Not included</span>
-              <h3>No fake promises.</h3>
-              <p>This is not a new website or full redesign. No ranking, lead-volume, booked-job, revenue, review-generation, emergency-support, or accessibility-certification guarantees.</p>
-            </article>
+            <p class="muted" style="margin:18px 0 0;font-size:.9rem;">Optional extras, like review requests and “refer a neighbor,” are $20–30 a month each. Only add them if you want them.</p>
+          </div>
+          <div class="math">
+            <span class="eyebrow">The math</span>
+            <h3>A few extra services a month can cover it.</h3>
+            <p>Example: if eight customers each add a $10 deodorizer in a month, that’s $80. The app has paid for itself.</p>
+            <p>Anything after that is extra money you weren’t getting before.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="shell">
-        <div class="section-intro">
-          <div><span class="eyebrow">The working rhythm</span><h2 class="serif">Clear enough to say yes to.</h2></div>
-          <p>No long discovery maze. No work begins until the facts, access, and repair scope are understood and approved in writing.</p>
-        </div>
-        <div class="process-grid">
-          <article class="process"><span class="process-label">Start with facts</span><h3>Talk</h3><p>A short conversation confirms the business facts, platform, access constraints, and what needs to be fixed.</p></article>
-          <article class="process"><span class="process-label">Agree on repairs</span><h3>Agree</h3><p>We turn the evidence into up to five concrete repairs, with a delivery target.</p></article>
-          <article class="process"><span class="process-label">Check the work</span><h3>Repair + verify</h3><p>We make the agreed changes, check desktop and mobile, and share a plain-language summary.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="shell">
-        <div class="section-intro">
-          <div><span class="eyebrow">What we need</span><h2 class="serif">What we need to get started</h2></div>
-          <p>A few basics keep the work focused, authorized, and easy to approve before anything changes.</p>
-        </div>
-        <article class="getting-started-card">
-          <div>
-            <span class="eyebrow">Before work begins</span>
-            <h3>Bring the site, the facts, and a clear decision-maker.</h3>
-            <p>These simple starting points let us agree the work before we touch the website.</p>
-            <p class="getting-started-note">Access and credentials are shared through a secure method, never by email.</p>
-          </div>
-          <ul class="getting-started-list">
-            <li>An existing website the owner is authorized to update.</li>
-            <li>One decision-maker who can approve facts and scope.</li>
-            <li>Secure access to the platform when work begins.</li>
-            <li>A short list of contact, trust, or clarity problems that can fit within up to five agreed repairs.</li>
-          </ul>
-        </article>
       </div>
     </section>
 
     <section style="padding-top: 0;">
       <div class="shell">
         <div class="cta-panel">
-          <span class="eyebrow">One honest next step</span>
-          <h2 class="serif">Want your website to be easier to use?</h2>
-          <p>Start with a short conversation. No payment, access request, or repair work happens until the scope is clear and approved in writing. Access and credentials are shared through a secure method, never by email.</p>
-          <a class="button button-primary" href="mailto:hello@workingmark.com?subject=Working%20Mark%20diagnosis">Request a diagnosis conversation <span class="arrow" aria-hidden="true">↗</span></a>
+          <span class="eyebrow">See it first</span>
+          <h2 class="serif">We’ll make a demo with your logo.</h2>
+          <p>Email Mark your business name. You’ll get a private demo with your name, your services, and your extra-service buttons. It’s free, with no obligation.</p>
+          <a class="button button-light" href="mailto:hello@workingmark.com?subject=Customer%20app%20demo">Get my free demo <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -557,7 +289,7 @@
 
   <footer>
     <div class="shell footer-grid">
-      <p><strong>Working Mark</strong> — clearer websites for local service businesses.</p>
+      <p><strong>Working Mark</strong> — customer apps for local service businesses.</p>
       <div class="footer-meta"><span>North DFW</span><span>© <span id="year">2026</span> Working Mark</span></div>
     </div>
   </footer>
